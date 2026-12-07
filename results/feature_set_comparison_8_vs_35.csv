@@ -1,0 +1,73 @@
+experiment,feature_set,model,metric,mean,std
+Poe vs Other Human,8_features,Logistic Regression,accuracy,0.6852762157037295,0.0902011113975743
+Poe vs Other Human,8_features,Logistic Regression,balanced_accuracy,0.6801508814499093,0.06032464993307032
+Poe vs Other Human,8_features,Logistic Regression,precision,0.22364103536151303,0.04528319086721686
+Poe vs Other Human,8_features,Logistic Regression,recall,0.6742690058479532,0.15756408957669862
+Poe vs Other Human,8_features,Logistic Regression,f1,0.3316671801482178,0.05469513532709602
+Poe vs Other Human,8_features,Logistic Regression,roc_auc,0.7408321493755621,0.06089041316439385
+Poe vs Other Human,8_features,SVM,accuracy,0.7467010081710344,0.10476064770215386
+Poe vs Other Human,8_features,SVM,balanced_accuracy,0.6913564431247972,0.09467968780114748
+Poe vs Other Human,8_features,SVM,precision,0.2869003189792664,0.15817187649165126
+Poe vs Other Human,8_features,SVM,recall,0.6198830409356726,0.10147926104724138
+Poe vs Other Human,8_features,SVM,f1,0.3825945649833058,0.15664488360976073
+Poe vs Other Human,8_features,SVM,roc_auc,0.7543289220929181,0.087903550940773
+Poe vs Other Human,8_features,Random Forest,accuracy,0.8675383220791627,0.044937759860718934
+Poe vs Other Human,8_features,Random Forest,balanced_accuracy,0.6299567389812111,0.04733557454107237
+Poe vs Other Human,8_features,Random Forest,precision,0.5213383838383838,0.27750373879168355
+Poe vs Other Human,8_features,Random Forest,recall,0.32280701754385965,0.15655703648683625
+Poe vs Other Human,8_features,Random Forest,f1,0.3494381480588377,0.05583624645264108
+Poe vs Other Human,8_features,Random Forest,roc_auc,0.7803722948560361,0.0466413194150563
+Poe vs Other Human,35_features,Logistic Regression,accuracy,0.8995663887501719,0.035583789069335514
+Poe vs Other Human,35_features,Logistic Regression,balanced_accuracy,0.876521931154851,0.04302480279923001
+Poe vs Other Human,35_features,Logistic Regression,precision,0.5533746954799585,0.12661744187158377
+Poe vs Other Human,35_features,Logistic Regression,recall,0.8467836257309941,0.07320460268204017
+Poe vs Other Human,35_features,Logistic Regression,f1,0.6638566620259985,0.09955634735617439
+Poe vs Other Human,35_features,Logistic Regression,roc_auc,0.944776883823146,0.03439899965430207
+Poe vs Other Human,35_features,SVM,accuracy,0.9274992581656063,0.027725174998863556
+Poe vs Other Human,35_features,SVM,balanced_accuracy,0.8213727790814616,0.07779190172776554
+Poe vs Other Human,35_features,SVM,precision,0.6919611528822054,0.14489148139238303
+Poe vs Other Human,35_features,SVM,recall,0.6842105263157895,0.15412713106951406
+Poe vs Other Human,35_features,SVM,f1,0.6800414318061376,0.13169712774586026
+Poe vs Other Human,35_features,SVM,roc_auc,0.9395390014313916,0.022695906489186415
+Poe vs Other Human,35_features,Random Forest,accuracy,0.9528606762634706,0.016897337070199914
+Poe vs Other Human,35_features,Random Forest,balanced_accuracy,0.8261488381250366,0.0657510575033626
+Poe vs Other Human,35_features,Random Forest,precision,0.8919963369963371,0.05649046139181499
+Poe vs Other Human,35_features,Random Forest,recall,0.6619883040935672,0.12927812931186344
+Poe vs Other Human,35_features,Random Forest,f1,0.7563971512358609,0.1071243822831397
+Poe vs Other Human,35_features,Random Forest,roc_auc,0.9669039371251908,0.02449359042579283
+Poe vs AI,8_features,Logistic Regression,accuracy,0.9818181818181818,0.024896479886598436
+Poe vs AI,8_features,Logistic Regression,balanced_accuracy,0.9888888888888889,0.015214515486254621
+Poe vs AI,8_features,Logistic Regression,precision,1.0,0.0
+Poe vs AI,8_features,Logistic Regression,recall,0.9777777777777779,0.030429030972509243
+Poe vs AI,8_features,Logistic Regression,f1,0.9885714285714287,0.015649215928719037
+Poe vs AI,8_features,Logistic Regression,roc_auc,1.0,0.0
+Poe vs AI,8_features,SVM,accuracy,1.0,0.0
+Poe vs AI,8_features,SVM,balanced_accuracy,1.0,0.0
+Poe vs AI,8_features,SVM,precision,1.0,0.0
+Poe vs AI,8_features,SVM,recall,1.0,0.0
+Poe vs AI,8_features,SVM,f1,1.0,0.0
+Poe vs AI,8_features,SVM,roc_auc,1.0,0.0
+Poe vs AI,8_features,Random Forest,accuracy,1.0,0.0
+Poe vs AI,8_features,Random Forest,balanced_accuracy,1.0,0.0
+Poe vs AI,8_features,Random Forest,precision,1.0,0.0
+Poe vs AI,8_features,Random Forest,recall,1.0,0.0
+Poe vs AI,8_features,Random Forest,f1,1.0,0.0
+Poe vs AI,8_features,Random Forest,roc_auc,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,accuracy,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,balanced_accuracy,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,precision,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,recall,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,f1,1.0,0.0
+Poe vs AI,35_features,Logistic Regression,roc_auc,1.0,0.0
+Poe vs AI,35_features,SVM,accuracy,1.0,0.0
+Poe vs AI,35_features,SVM,balanced_accuracy,1.0,0.0
+Poe vs AI,35_features,SVM,precision,1.0,0.0
+Poe vs AI,35_features,SVM,recall,1.0,0.0
+Poe vs AI,35_features,SVM,f1,1.0,0.0
+Poe vs AI,35_features,SVM,roc_auc,1.0,0.0
+Poe vs AI,35_features,Random Forest,accuracy,1.0,0.0
+Poe vs AI,35_features,Random Forest,balanced_accuracy,1.0,0.0
+Poe vs AI,35_features,Random Forest,precision,1.0,0.0
+Poe vs AI,35_features,Random Forest,recall,1.0,0.0
+Poe vs AI,35_features,Random Forest,f1,1.0,0.0
+Poe vs AI,35_features,Random Forest,roc_auc,1.0,0.0

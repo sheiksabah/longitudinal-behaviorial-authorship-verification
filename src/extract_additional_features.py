@@ -7,7 +7,6 @@ import pandas as pd
 INPUT_DIR = Path("data/processed/chunks")
 OUTPUT_FILE = Path("data/processed/additional_chunk_features.csv")
 
-# Grammatical word categories.
 ARTICLES = {"a", "an", "the"}
 
 PRONOUNS = {
@@ -38,10 +37,15 @@ FUNCTION_WORDS = (
     ARTICLES | PRONOUNS | CONJUNCTIONS | PREPOSITIONS
 )
 
+INDIVIDUAL_FUNCTION_WORDS = [
+    "the", "a", "an", "and", "but",
+    "or", "if", "while", "although", "because",
+    "of", "to", "in", "on", "at",
+    "by", "with", "from", "for", "as"
+]
+
 
 def extract_features(text):
-    """Extract additional lexical and grammatical features."""
-
     words = re.findall(r"\b[\w']+\b", text.lower())
     word_count = len(words)
 
@@ -50,20 +54,12 @@ def extract_features(text):
 
     word_counts = Counter(words)
 
-    # Lexical features.
     word_lengths = [len(word) for word in words]
-
-    average_word_length = sum(word_lengths) / word_count
-
-    word_length_std = pd.Series(word_lengths).std(ddof=0)
 
     hapax_count = sum(
         1 for count in word_counts.values() if count == 1
     )
 
-    hapax_ratio = hapax_count / word_count
-
-    # Function-word frequencies per 1,000 words.
     function_word_count = sum(
         word_counts[word] for word in FUNCTION_WORDS
     )
@@ -84,29 +80,35 @@ def extract_features(text):
         word_counts[word] for word in PREPOSITIONS
     )
 
-    # Sentence-form punctuation frequencies.
-    question_count = text.count("?")
-    exclamation_count = text.count("!")
+    features = {
+        "hapax_ratio": hapax_count / word_count,
 
-    return {
-        "average_word_length": average_word_length,
-        "word_length_std": word_length_std,
-        "hapax_ratio": hapax_ratio,
         "function_word_frequency_per_1000_words":
             function_word_count / word_count * 1000,
-        "pronoun_frequency_per_1000_words":
-            pronoun_count / word_count * 1000,
+
         "article_frequency_per_1000_words":
             article_count / word_count * 1000,
+
         "conjunction_frequency_per_1000_words":
             conjunction_count / word_count * 1000,
+
         "preposition_frequency_per_1000_words":
             preposition_count / word_count * 1000,
+
         "question_frequency_per_1000_words":
-            question_count / word_count * 1000,
+            text.count("?") / word_count * 1000,
+
         "exclamation_frequency_per_1000_words":
-            exclamation_count / word_count * 1000
+            text.count("!") / word_count * 1000
     }
+
+    # Individual function-word frequencies.
+    for word in INDIVIDUAL_FUNCTION_WORDS:
+        features[f"{word}_frequency"] = (
+            word_counts[word] / word_count * 1000
+        )
+
+    return features
 
 
 def main():
@@ -124,12 +126,12 @@ def main():
             if not features:
                 continue
 
+            words = re.findall(r"\b[\w']+\b", text.lower())
+
             results.append({
                 "story": story_dir.name,
                 "chunk": chunk_file.stem,
-                "word_count": len(
-                    re.findall(r"\b[\w']+\b", text.lower())
-                ),
+                "word_count": len(words),
                 **features
             })
 
@@ -140,11 +142,8 @@ def main():
 
     print("Additional feature extraction complete!")
     print(f"Chunks processed: {len(df)}")
-    print(f"Additional features: {len(df.columns) - 3}")
+    print(f"Features extracted: {len(df.columns) - 3}")
     print(f"Saved to: {OUTPUT_FILE}")
-
-    print("\nFeature summary:")
-    print(df.describe().round(3).to_string())
 
 
 if __name__ == "__main__":

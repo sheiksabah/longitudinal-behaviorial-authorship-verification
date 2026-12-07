@@ -7,7 +7,7 @@ from pathlib import Path
 # Configuration
 # --------------------------------
 
-INPUT = Path("data/processed/reduced_behavioral_dataset.csv")
+INPUT = Path("data/processed/compact_behavioral_dataset.csv")
 OUTPUT = Path("data/processed")
 
 # --------------------------------

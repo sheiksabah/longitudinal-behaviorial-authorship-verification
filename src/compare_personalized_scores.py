@@ -11,7 +11,7 @@ PLOT = ROOT / "results/poe_model_comparison.png"
 
 df = pd.read_csv(INPUT)
 
-# Identify story column
+# Identifing story column
 candidates = ["story_id", "story", "filename", "source_file"]
 story_col = next(
     (c for c in candidates if c in df.columns),
@@ -42,7 +42,7 @@ comparison = df.sort_values("temporal_rank")
 
 comparison.to_csv(OUTPUT, index=False)
 
-# Plot scores side by side
+# Plotting scores side by side
 plot_df = comparison.sort_values(
     "global_deviation_score",
     ascending=True

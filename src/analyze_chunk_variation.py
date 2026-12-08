@@ -18,7 +18,7 @@ FEATURES = [
 def main():
     df = pd.read_csv(INPUT_FILE)
 
-    # Calculate mean and standard deviation for each story
+    # Calculating mean and std for each story
     grouped = df.groupby("story")[FEATURES].agg(["mean", "std"])
 
     # Flatten the multi-level column names
@@ -27,10 +27,10 @@ def main():
         for feature, stat in grouped.columns
     ]
 
-    # Add the number of usable chunks per story
+    # Adding the number of usable chunks per story...
     grouped["chunk_count"] = df.groupby("story").size()
 
-    # Save results
+    # saving results
     grouped = grouped.reset_index()
 
     grouped.to_csv(OUTPUT_FILE, index=False)

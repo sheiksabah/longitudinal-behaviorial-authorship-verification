@@ -3,7 +3,7 @@ from pathlib import Path
 
 DATA = Path("data/processed")
 
-# Load scores and rename columns before merging
+# loading scores and renaming columns before merging
 isolation = pd.read_csv(DATA / "isolation_forest_scores.csv")
 mahalanobis = pd.read_csv(DATA / "mahalanobis_anomaly_scores.csv")
 zscore = pd.read_csv(DATA / "behavioral_anomaly_scores.csv")
@@ -21,7 +21,7 @@ zscore = zscore.rename(columns={
     "anomaly_score": "zscore_score"
 })
 
-# Merge by chunk identity
+# merging by chunk identity
 df = (
     isolation[["story", "chunk", "isolation_score", "isolation_flag"]]
     .merge(mahalanobis, on=["story", "chunk"])
@@ -48,7 +48,7 @@ df["methods_flagging"] = (
     + df["zscore_flag"].astype(int)
 )
 
-# Save comparison
+# Save comparison..
 df.to_csv(DATA / "anomaly_method_comparison.csv", index=False)
 
 methods = {

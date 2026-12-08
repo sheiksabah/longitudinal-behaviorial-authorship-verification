@@ -23,13 +23,13 @@ def main():
         "semicolon_frequency_per_1000_words",
     ]
 
-    # Calculate pairwise correlations between numerical features.
+    # calculating pairwise correlations between numerical features
     correlation = df[features].corr()
 
     print("Feature correlation matrix:")
     print(correlation.round(2).to_string())
 
-    # Create the heatmap using Matplotlib.
+    # creating heatmap 
     plt.figure(figsize=(11, 8))
 
     plt.imshow(
@@ -50,7 +50,7 @@ def main():
     )
     plt.yticks(range(len(features)), features)
 
-    # Display the correlation value in each cell.
+    # displaying the correlation value in each cell...
     for i in range(len(features)):
         for j in range(len(features)):
             plt.text(

@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from pathlib import Path
 
-# Load dataset
+# load dataset..
 DATA_PATH = "data/processed/story_level_chronological_dataset.csv"
 
 df = pd.read_csv(DATA_PATH)
@@ -23,12 +23,12 @@ FEATURES = [
 
 YEAR_COL = "first_publication_year"
 
-# Minimum historical observations before making predictions
+# minimum historical observations before making predictions..
 MIN_TRAINING_STORIES = 8
 
 results = []
 
-# Test each publication year using only earlier years
+# Testing each publication year using only earlier years
 for year in sorted(df[YEAR_COL].unique()):
 
     train = df[df[YEAR_COL] < year]
@@ -61,7 +61,7 @@ for year in sorted(df[YEAR_COL].unique()):
                 [[story[YEAR_COL]]]
             )[0]
 
-            # Normalize errors using historical variation
+            # Normalizing errors using historical variation
             scale = y_train.std(ddof=1)
 
             if scale == 0:
@@ -83,10 +83,10 @@ for year in sorted(df[YEAR_COL].unique()):
             "longitudinal_error": np.mean(longitudinal_errors)
         })
 
-# Convert results to DataFrame
+# Converting results to DataFrame
 results_df = pd.DataFrame(results)
 
-# Compare model performance
+# Comparing model performance
 summary = pd.DataFrame({
     "model": ["Static Baseline", "Longitudinal Model"],
     "mean_error": [
@@ -95,7 +95,7 @@ summary = pd.DataFrame({
     ]
 })
 
-# Calculate improvement
+# calculating improvement
 static_error = summary.loc[0, "mean_error"]
 longitudinal_error = summary.loc[1, "mean_error"]
 
@@ -103,7 +103,7 @@ improvement = (
     (static_error - longitudinal_error) / static_error
 ) * 100
 
-# Save results
+# saving results
 Path("results").mkdir(exist_ok=True)
 
 results_df.to_csv(

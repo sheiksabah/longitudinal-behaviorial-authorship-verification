@@ -63,7 +63,7 @@ def main():
             )
         )
 
-        # Use a distinctive 500-character passage from the narrative.
+        # Use a distinctive 500-character passage from the narrative...
         excerpt = standalone[len(standalone) // 3:
                              len(standalone) // 3 + 500]
 

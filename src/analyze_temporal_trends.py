@@ -28,7 +28,7 @@ def main():
     print("Correlation with publication year:")
     print(correlations.round(3).to_string())
 
-    # Plot the correlations.
+    # Plotting the correlations...
     plt.figure(figsize=(10, 6))
     correlations.plot(kind="barh")
     plt.axvline(0, linewidth=1)

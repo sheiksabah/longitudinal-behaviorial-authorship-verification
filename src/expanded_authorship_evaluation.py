@@ -35,7 +35,7 @@ OUTPUT_FILE = Path(
 poe = pd.read_csv(POE_FILE)
 human = pd.read_csv(HUMAN_FILE)
 
-# Identify the 35 shared stylometric features.
+# Identifying the 35 shared stylometric feature
 metadata = {
     "story",
     "chunk",

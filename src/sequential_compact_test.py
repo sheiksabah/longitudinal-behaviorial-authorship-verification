@@ -38,7 +38,7 @@ for story, group in df.groupby("story"):
     X_baseline = baseline[feature_columns].to_numpy()
     X_test = test[feature_columns].to_numpy()
 
-    # Standardize using reference data only
+    # standardizing using reference data only
     means = X_baseline.mean(axis=0)
     stds = X_baseline.std(axis=0)
     stds[stds == 0] = 1e-8
@@ -46,7 +46,7 @@ for story, group in df.groupby("story"):
     X_baseline = (X_baseline - means) / stds
     X_test = (X_test - means) / stds
 
-    # Estimate regularized covariance
+    # estimating regularized covariance
     model = LedoitWolf()
     model.fit(X_baseline)
 

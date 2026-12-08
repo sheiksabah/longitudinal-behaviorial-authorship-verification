@@ -19,7 +19,7 @@ def main():
     original = pd.read_csv(ORIGINAL_FILE)
     additional = pd.read_csv(ADDITIONAL_FILE)
 
-    # Match observations using story and chunk identifiers.
+    # Matching observations using story and chunk identifiers.
     merged = pd.merge(
         original,
         additional,

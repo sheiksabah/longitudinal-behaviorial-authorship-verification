@@ -70,7 +70,7 @@ stds[stds == 0] = 1e-8
 X_baseline = (X_baseline - means) / stds
 X_test = (X_test - means) / stds
 
-# Estimate covariance
+# Estimating covariance
 model = LedoitWolf()
 model.fit(X_baseline)
 
@@ -105,7 +105,7 @@ results_df.to_csv(
 )
 
 # --------------------------------
-# Summarize results
+# Summarizing results
 # --------------------------------
 
 summary = (

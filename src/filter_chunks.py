@@ -13,12 +13,12 @@ def main():
 
     original_count = len(df)
 
-    # Keep chunks containing at least 500 words
+    # Keeping chunks containing at least 500 words
     filtered_df = df[df["word_count"] >= MIN_WORD_COUNT].copy()
 
     excluded_count = original_count - len(filtered_df)
 
-    # Save filtered dataset
+    # Saving filtered dataset
     filtered_df.to_csv(OUTPUT_FILE, index=False)
 
     print("Chunk filtering complete!")

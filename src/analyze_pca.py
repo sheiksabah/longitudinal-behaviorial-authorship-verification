@@ -4,23 +4,23 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from sklearn.decomposition import PCA
 
-# Paths
+# paths
 INPUT = Path("data/processed/standardized_behavioral_dataset.csv")
 OUTPUT = Path("data/processed")
 PLOT_DIR = OUTPUT / "plots"
 
 PLOT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Load standardized dataset
+# loading standardized dataset
 df = pd.read_csv(INPUT)
 
-# Keep identifiers separate from PCA
+# keeping identifiers separate from PCA
 identifiers = df[["story", "chunk", "word_count"]]
 
-# Select the 14 standardized features
+# select the 14 standardized features
 features = df.drop(columns=["story", "chunk", "word_count"])
 
-# Perform PCA
+# performing PCA
 pca = PCA()
 scores = pca.fit_transform(features)
 

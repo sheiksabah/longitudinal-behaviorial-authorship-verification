@@ -24,7 +24,7 @@ FEATURE_COLUMNS = [
 ]
 
 # --------------------------------
-# Load data
+# Loading data
 # --------------------------------
 
 df = pd.read_csv(INPUT)
@@ -34,7 +34,7 @@ results = []
 stories = df["story"].unique()
 
 # --------------------------------
-# Leave-one-story-out evaluation
+# Leave-one-story-out evaluation!!
 # --------------------------------
 
 for held_out_story in stories:
@@ -45,13 +45,13 @@ for held_out_story in stories:
     X_reference = reference[FEATURE_COLUMNS]
     X_test = test[FEATURE_COLUMNS]
 
-    # Standardize using reference data only
+    # Standardize using reference data only..
     scaler = StandardScaler()
 
     X_reference_scaled = scaler.fit_transform(X_reference)
     X_test_scaled = scaler.transform(X_test)
 
-    # Train Isolation Forest
+    # Training Isolation Forest
     model = IsolationForest(
         n_estimators=300,
         contamination="auto",
@@ -61,13 +61,13 @@ for held_out_story in stories:
 
     model.fit(X_reference_scaled)
 
-    # Higher scores indicate greater anomaly
+    # Higher scores show greater anomaly
     anomaly_scores = -model.decision_function(X_test_scaled)
 
     # -1 = anomaly, 1 = normal
     predictions = model.predict(X_test_scaled)
 
-    # Store results
+    # Storing results
     for i, (_, row) in enumerate(test.iterrows()):
 
         results.append({

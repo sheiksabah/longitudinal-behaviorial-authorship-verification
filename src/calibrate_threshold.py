@@ -7,29 +7,29 @@ from pathlib import Path
 INPUT = Path("data/processed/mahalanobis_anomaly_scores.csv")
 OUTPUT = Path("data/processed")
 
-# Load leave-one-story-out anomaly scores
+# loading leave-one-story-out anomaly scores
 df = pd.read_csv(INPUT)
 
-# Calculate maximum score per story
+# calculating maximum score per story
 story_scores = (
     df.groupby("story")["mahalanobis_score"]
     .max()
     .reset_index(name="maximum_score")
 )
 
-# Calculate provisional threshold
+# calculating provisional threshold
 threshold = np.quantile(
     story_scores["maximum_score"],
     0.90,
     method="higher"
 )
 
-# Identify stories exceeding threshold
+# Identify stories exceeding threshold...
 story_scores["flagged"] = (
     story_scores["maximum_score"] > threshold
 )
 
-# Save results
+# saving results
 story_scores.to_csv(
     OUTPUT / "threshold_calibration.csv",
     index=False

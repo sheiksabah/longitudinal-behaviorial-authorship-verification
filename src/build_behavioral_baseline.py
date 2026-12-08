@@ -17,12 +17,12 @@ FEATURES = [
 def main():
     df = pd.read_csv(INPUT_FILE)
 
-    # Calculate feature statistics for each individual story.
+    # Calculating feature statistics for each individual story
     story_stats = df.groupby("story")[FEATURES].agg(
         ["mean", "std"]
     )
 
-    # Calculate the author-level baseline using story-level statistics.
+    # Calculating the author-level baseline using story-level statistics
     baseline = pd.DataFrame({
         "baseline_mean": story_stats.xs("mean", axis=1, level=1).mean(),
         "between_story_std": story_stats.xs("mean", axis=1, level=1).std(),

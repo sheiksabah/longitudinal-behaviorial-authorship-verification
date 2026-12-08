@@ -24,7 +24,7 @@ FEATURES = [
 def main():
     df = pd.read_csv(INPUT)
 
-    # Identify the story column
+    # Identifying the story column
     candidates = [
         "story_id",
         "story",
@@ -95,7 +95,7 @@ def main():
         .round(3)
     )
 
-    # Plot story-level observations
+    # plotting story-level observations
     fig, axes = plt.subplots(2, 4, figsize=(18, 10))
     axes = axes.flatten()
 

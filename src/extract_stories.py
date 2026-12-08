@@ -35,7 +35,7 @@ TITLES = [
 
 
 def normalize_heading(value):
-    """Normalize capitalization, accents, and punctuation."""
+    """Normalize capitalization, accents and punctuation."""
     value = unicodedata.normalize("NFKD", value)
     value = "".join(
         char for char in value
@@ -58,7 +58,7 @@ def find_heading(text, title):
     """
     Find a standalone story heading.
 
-    Returns the position immediately after the heading.
+    Returns the position immediately after the heading
     The last match is used to avoid matching the table of contents.
     """
     target = normalize_heading(title)

@@ -12,12 +12,12 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 def main():
     df = pd.read_csv(FEATURES_FILE)
 
-    # Use shorter labels for chart readability.
+    # use shorter labels for chart readability
     df["story"] = df["filename"].str.replace(
         ".txt", "", regex=False
     ).str.replace("_", " ").str.title()
 
-    # Chart 1: Average sentence length.
+    # chart 1: Average sentence length...
     plt.figure(figsize=(9, 5))
     plt.bar(df["story"], df["average_sentence_length"])
     plt.title("Average Sentence Length by Story")
@@ -28,7 +28,7 @@ def main():
     plt.savefig(OUTPUT_DIR / "average_sentence_length.png", dpi=150)
     plt.close()
 
-    # Chart 2: Type-token ratio.
+    # chart 2: Type-token ratio...
     plt.figure(figsize=(9, 5))
     plt.bar(df["story"], df["type_token_ratio"])
     plt.title("Type-Token Ratio by Story")
@@ -39,7 +39,7 @@ def main():
     plt.savefig(OUTPUT_DIR / "type_token_ratio.png", dpi=150)
     plt.close()
 
-    # Chart 3: Punctuation frequencies.
+    # chart 3: punctuation frequencies...
     punctuation_columns = [
         "comma_frequency_per_1000_words",
         "semicolon_frequency_per_1000_words",

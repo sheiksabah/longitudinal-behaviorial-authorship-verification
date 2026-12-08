@@ -9,10 +9,10 @@ OUTPUT_FILE = Path("data/processed/poe_features_35.csv")
 baseline = pd.read_csv(BASELINE_FILE)
 additional = pd.read_csv(ADDITIONAL_FILE)
 
-# Keep only the additional features, excluding duplicate identifiers.
+# Keeping only the additional features excluding duplicate identifiers
 additional_features = additional.drop(columns=["word_count"])
 
-# Combine using story and chunk identifiers.
+# Combining using story and chunk identifiers
 combined = baseline.merge(
     additional_features,
     on=["story", "chunk"],

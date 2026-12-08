@@ -9,14 +9,14 @@ OUTPUT_FILE = Path("data/processed/features.csv")
 
 
 def load_story(path):
-    # Corpus files have already been extracted and cleaned.
+    # Corpus files have already been extracted and cleaned...
     return path.read_text(encoding="utf-8").strip()
 
 
 def extract_features(text):
     words = re.findall(r"\b[\w']+\b", text.lower())
 
-    # Approximate sentence segmentation.
+    # approximate sentence segmentation.
     sentences = re.split(r'[.!?]+', text)
     sentences = [s.strip() for s in sentences if s.strip()]
 

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INPUT = ROOT / "data/processed/compact_behavioral_dataset.csv"
 OUTPUT = ROOT / "data/processed/chronological_behavioral_dataset.csv"
 
-# First-publication years
+# First publication years...
 publication_years = {
     "a_descent_into_the_maelstrom": 1841,
     "berenice": 1835,
@@ -54,7 +54,7 @@ def get_period(year):
 def main():
     df = pd.read_csv(INPUT)
 
-    # Find the column identifying each story.
+    # finding the column identifying each story...
     candidates = [
         "story_id",
         "story",

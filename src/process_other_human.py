@@ -115,8 +115,7 @@ def split_into_sentence_chunks(text):
 
         sentence_words = count_words(sentence)
 
-        # Start a new chunk when adding another sentence
-        # would exceed the target.
+        # Starting a new chunk when adding another sentence would exceed the target.
         if (
             current_sentences
             and current_word_count + sentence_words > TARGET_WORDS
@@ -153,7 +152,7 @@ def split_into_sentence_chunks(text):
 
 
 # --------------------------------------------------
-# Feature extraction and dataset construction
+# Feature extraction and dataset construction..
 # --------------------------------------------------
 
 def main():

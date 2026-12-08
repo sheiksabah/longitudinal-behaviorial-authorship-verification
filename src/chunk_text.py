@@ -6,7 +6,7 @@ import re
 INPUT_DIR = Path("data/processed/corpus")
 OUTPUT_DIR = Path("data/processed/chunks")
 
-# Number of words per chunk
+# number of words per chunk
 CHUNK_SIZE = 1000
 
 
@@ -39,12 +39,12 @@ def main():
 
         chunks = chunk_text(text, CHUNK_SIZE)
 
-        # Create a separate directory for each story
+        # Creating a separate directory for each story
         story_name = file_path.stem
         story_output_dir = OUTPUT_DIR / story_name
         story_output_dir.mkdir(parents=True, exist_ok=True)
 
-        # Save individual chunks
+        # Saving individual chunks
         for index, chunk in enumerate(chunks, start=1):
             output_file = story_output_dir / f"chunk_{index:03}.txt"
             output_file.write_text(chunk, encoding="utf-8")

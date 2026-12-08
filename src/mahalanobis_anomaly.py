@@ -14,7 +14,7 @@ INPUT = Path("data/processed/compact_behavioral_dataset.csv")
 OUTPUT = Path("data/processed")
 
 # --------------------------------
-# Load data
+# Loading data
 # --------------------------------
 
 df = pd.read_csv(INPUT)
@@ -77,7 +77,7 @@ for held_out_story in stories:
         })
 
 # --------------------------------
-# Save chunk-level scores
+# Saving chunk-level scores
 # --------------------------------
 
 results_df = pd.DataFrame(results)
@@ -88,7 +88,7 @@ results_df.to_csv(
 )
 
 # --------------------------------
-# Summarize by story
+# Summarizing by story
 # --------------------------------
 
 summary = (

@@ -36,7 +36,7 @@ OUTPUT_FILE = Path(
 poe = pd.read_csv(POE_FILE)
 ai = pd.read_csv(AI_FILE)
 
-# Identify the 35 shared features
+# Identifying the 35 shared features
 metadata = {
     "story",
     "chunk",
@@ -80,17 +80,17 @@ for name, df in [("Poe", poe), ("AI", ai)]:
     if not np.isfinite(values).all():
         raise ValueError(f"{name} dataset contains missing or infinite features.")
 
-# Prepare Poe samples
+# Preparing Poe samples
 poe_data = poe[features + ["story", "word_count"]].copy()
 poe_data["label"] = 1
 poe_data["group"] = "poe_" + poe_data["story"].astype(str)
 
-# Prepare AI samples
+# Preparing AI samples
 ai_data = ai[features + ["filename", "word_count"]].copy()
 ai_data["label"] = 0
 ai_data["group"] = "ai_" + ai_data["filename"].astype(str)
 
-# Combine datasets
+# Combining datasets
 data = pd.concat(
     [poe_data, ai_data],
     ignore_index=True
@@ -100,7 +100,7 @@ X = data[features]
 y = data["label"]
 groups = data["group"]
 
-# Model
+# Model!
 model = Pipeline([
     ("scaler", StandardScaler()),
     ("classifier", LogisticRegression(
@@ -135,7 +135,7 @@ probabilities = cross_val_predict(
     method="predict_proba",
 )[:, 1]
 
-# Evaluation
+# Evaluationnn
 print("\n" + "=" * 50)
 print("POE VS AI-GENERATED WRITING")
 print("=" * 50)

@@ -19,18 +19,18 @@ FEATURES = [
 def main():
     df = pd.read_csv(INPUT_FILE)
 
-    # Calculate Pearson correlations between features.
+    # calculations for Pearson correlations between features...
     correlation_matrix = df[FEATURES].corr(method="pearson")
 
     print("Chunk-level correlation matrix:")
     print(correlation_matrix.round(3).to_string())
 
-    # Save numerical results.
+    # numerical results saving
     correlation_matrix.to_csv(
         OUTPUT_DIR / "chunk_feature_correlations.csv"
     )
 
-    # Visualize correlations.
+    # visualizing correlations.
     fig, ax = plt.subplots(figsize=(10, 8))
 
     image = ax.imshow(

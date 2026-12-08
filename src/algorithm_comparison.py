@@ -27,17 +27,17 @@ FEATURES = [
     "semicolon_frequency_per_1000_words"
 ]
 
-# Load datasets
+# Loading datasets..
 poe = pd.read_csv("data/processed/compact_behavioral_dataset.csv")
 human = pd.read_csv("data/processed/other_human_features.csv")
 ai = pd.read_csv("data/longitudinal/metadata/longitudinal_features.csv")
 
-# Prepare Poe
+# Preparing Poe
 poe_data = poe[FEATURES + ["story"]].copy()
 poe_data["label"] = 1
 poe_data["group"] = "poe_" + poe_data["story"].astype(str)
 
-# Prepare other human writers
+# prepare other human writers...
 human_data = human[FEATURES + ["source_file"]].copy()
 human_data["label"] = 0
 human_data["group"] = (
@@ -46,7 +46,7 @@ human_data["group"] = (
     + human["source_file"].astype(str)
 )
 
-# Prepare AI
+# AI preparation
 ai_data = ai[FEATURES + ["filename"]].copy()
 ai_data["label"] = 0
 ai_data["group"] = "ai_" + ai["filename"].astype(str)

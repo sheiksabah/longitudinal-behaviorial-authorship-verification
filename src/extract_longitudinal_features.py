@@ -4,7 +4,6 @@ import re
 import pandas as pd
 import numpy as np
 
-# --------------------------------
 # Paths
 # --------------------------------
 
@@ -79,7 +78,6 @@ def extract_features(text):
     }
 
 
-# --------------------------------
 # Process longitudinal samples
 # --------------------------------
 

@@ -21,7 +21,6 @@ from sklearn.metrics import (
 )
 
 
-# --------------------------------------------------
 # PATHS
 # --------------------------------------------------
 
@@ -55,7 +54,7 @@ def load_datasets():
     human = pd.read_csv(HUMAN_FILE)
     ai = pd.read_csv(AI_FILE)
 
-    # Identify all 35 features from the Poe dataset.
+    # Identifing all 35 features from the Poe dataset...
     all_features = [
         column for column in poe.columns
         if column not in ["story", "chunk", "word_count"]
@@ -69,7 +68,7 @@ def load_datasets():
     if not set(BASELINE_FEATURES).issubset(all_features):
         raise ValueError("Some baseline features are missing.")
 
-    # Verify identical feature sets across datasets.
+    # Verifying identical feature sets across datasets
     for name, dataset in [
         ("Other human", human),
         ("AI-generated", ai)
@@ -92,7 +91,6 @@ def load_datasets():
     return poe, human, ai, all_features
 
 
-# --------------------------------------------------
 # PREPARE CLASSIFICATION DATA
 # --------------------------------------------------
 
@@ -109,7 +107,7 @@ def prepare_comparison(poe, comparison, comparison_type, features):
     )
 
     if comparison_type == "human":
-        # Group chunks from the same comparison source file.
+        # Grouping chunks from the same comparison source file.
         comparison_data["group"] = (
             "human_"
             + comparison_data["comparison_author"].astype(str)
@@ -142,7 +140,6 @@ def prepare_comparison(poe, comparison, comparison_type, features):
     return X, y, groups
 
 
-# --------------------------------------------------
 # MODELS
 # --------------------------------------------------
 
@@ -204,7 +201,7 @@ def evaluate_models(X, y, groups, experiment_name, feature_name):
 
             predictions = model.predict(X_test)
 
-            # Use continuous scores for ROC-AUC.
+            # Using continuous scores for ROC-AUC...
             if hasattr(model, "predict_proba"):
                 scores = model.predict_proba(X_test)[:, 1]
             else:
@@ -251,7 +248,6 @@ def evaluate_models(X, y, groups, experiment_name, feature_name):
     return results
 
 
-# --------------------------------------------------
 # RUN EXPERIMENTS
 # --------------------------------------------------
 
